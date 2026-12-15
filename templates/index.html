@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block content %}
+{%- set_global total = 0 -%}{%- set_global videos = 0 -%}{%- set_global shots = 0 -%}
+{%- for c in config.extra.creators -%}
+  {%- set sec = get_section(path=c.section ~ "/_index.md") -%}
+  {%- for p in sec.pages -%}
+    {%- set dd = load_data(path="data/" ~ c.section ~ "/" ~ p.slug ~ ".json") -%}
+    {%- set_global total = total + dd.seconds -%}{%- set_global videos = videos + 1 -%}
+    {%- set_global shots = shots + dd.shots -%}
+  {%- endfor -%}
+{%- endfor -%}
+<main class="landing">
+
+<section class="hero2">
+  <div class="glow"></div>
+  <p class="pill">Personal study library · {{ config.extra.creators | length }} creators · {{ videos }} videos</p>
+  <h1>Learn trading from the best,<br><span class="grad">written down.</span></h1>
+  <p class="lead">Every lesson turned into clear, structured notes, with the exact screenshots from the videos, chapters, resources and the full transcript. Read faster, review anytime, search everything.</p>
+  <div class="actions">
+    <a class="btn" href="#creators">Browse creators</a>
+    <a class="btn ghost" href="/search/">Search all lessons</a>
+  </div>
+  <div class="stats big">
+    <div><b>{{ videos }}</b><span>video lessons</span></div>
+    <div><b>{{ (total / 3600) | round(method="floor") }}h {{ ((total % 3600) / 60) | round(method="floor") }}m</b><span>of video</span></div>
+    <div><b>{{ shots }}</b><span>screenshots</span></div>
+    <div><b id="progress-all">0</b><span>studied</span></div>
+  </div>
+</section>
+
+<section id="continue" class="continue" hidden>
+  <p class="eyebrow">Continue where you left off</p>
+  <a id="continue-link" href="#"><span id="continue-title"></span> →</a>
+</section>
+
+<section id="creators" class="block">
+  <h2 class="section-title">Creators</h2>
+  <div class="creators">
+  {%- for c in config.extra.creators %}
+    {%- set sec = get_section(path=c.section ~ "/_index.md") -%}
+    {%- set_global ct = 0 -%}
+    {%- for p in sec.pages -%}{%- set dd = load_data(path="data/" ~ c.section ~ "/" ~ p.slug ~ ".json") -%}{%- set_global ct = ct + dd.seconds -%}{%- endfor %}
+    <a class="creator-card" href="{{ sec.path }}" style="--accent-c: {{ c.accent }}">
+      <div class="mosaic">
+        {%- for p in sec.pages | slice(end=3) %}{% set src = m::thumb(p=p) %}{% if src %}<img loading="lazy" src="{{ src }}" alt="">{% endif %}{% endfor %}
+      </div>
+      <div class="creator-body">
+        <div class="creator-head"><span class="avatar sm">{{ c.name | truncate(length=1, end="") }}</span>
+          <div><h3>{{ c.name }}</h3><p class="muted">{{ sec.extra.channel }}</p></div></div>
+        <p class="eyebrow">{{ sec.extra.kind }}{% if sec.title != c.name %} · {{ sec.title }}{% endif %}</p>
+        <p class="about">{{ sec.extra.about }}</p>
+        <div class="meta"><span>{{ sec.pages | length }} videos</span><span>{{ (ct / 3600) | round(method="floor") }}h {{ ((ct % 3600) / 60) | round(method="floor") }}m</span><span class="progress" data-prefix="{{ sec.path }}">0</span></div>
+        <span class="go">Open {{ c.name }} →</span>
+      </div>
+    </a>
+  {%- endfor %}
+  </div>
+</section>
+
+{%- for c in config.extra.creators %}
+{%- set sec = get_section(path=c.section ~ "/_index.md") %}
+<section class="block" style="--accent-c: {{ c.accent }}">
+  <div class="row-head"><h2 class="section-title"><span class="dot"></span>{{ c.name }}{% if sec.title != c.name %} <span class="muted small">· {{ sec.title }}</span>{% endif %}</h2><a href="{{ sec.path }}">See all {{ sec.pages | length }} →</a></div>
+  <div class="grid">
+    {%- for p in sec.pages | slice(end=4) %}{% if p.extra.ep is defined %}{{ m::card(p=p, label="Ep " ~ p.extra.ep) }}{% else %}{{ m::card(p=p, label="Lesson " ~ loop.index) }}{% endif %}{% endfor %}
+  </div>
+</section>
+{%- endfor %}
+
+<section class="block features">
+  <div><span class="ic">📝</span><h3>Structured notes</h3><p class="muted">Every point from the lesson, organised by topic, with ▶ buttons that open the video at the exact moment.</p></div>
+  <div><span class="ic">🖼️</span><h3>Real screenshots</h3><p class="muted">The exact chart frames from the videos, next to the concept they explain. Click to enlarge.</p></div>
+  <div><span class="ic">🔎</span><h3>Search everything</h3><p class="muted">Find any concept across all notes and full transcripts in an instant.</p></div>
+</section>
+</main>
+{% endblock content %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Search · {{ config.title }}{% endblock title %}
+{% block content %}
+<main class="narrow">
+<h1>Search</h1>
+<input id="q" type="search" placeholder="Search notes and transcripts, e.g. order block, inducement, killzone…" autofocus>
+<label class="muted"><input type="checkbox" id="intx" checked> Include transcripts</label>
+<div id="results"></div>
+</main>
+{% endblock content %}

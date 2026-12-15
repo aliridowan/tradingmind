@@ -1,0 +1,19 @@
+# Zola config for the trading study site.
+# Build with ./setup.sh (or ./setup.sh serve while editing).
+base_url = "/"
+title = "Trading Notes"
+description = "Study notes, screenshots and full transcripts from the best trading YouTubers."
+compile_sass = false
+build_search_index = false
+
+[markdown]
+smart_punctuation = false
+
+[extra]
+# Creators shown in the navbar and on the home page.
+# `section` is the folder name in content/ (content/<section>/_index.md).
+creators = [
+  { name = "Brad Goh", section = "brad-goh", channel = "The Trading Geek", accent = "#3ccf8e" },
+  { name = "JeaFx", section = "jeafx", channel = "JeaFx", accent = "#7c8cff" },
+  { name = "JeaFx Bootcamp", section = "jeafx-bootcamp", channel = "JeaFx", accent = "#f59e0b" },
+]

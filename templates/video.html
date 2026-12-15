@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}{%- set sec = get_section(path=page.components.0 ~ "/_index.md") -%}{{ page.title }} · {{ sec.extra.creator }} · {{ config.title }}{% endblock title %}
+{% block content %}
+{%- set sec = get_section(path=page.components.0 ~ "/_index.md") -%}
+{%- if page.extra.ep is defined -%}{%- set label = sec.extra.episode_label ~ " " ~ page.extra.ep -%}{%- else -%}{%- set label = "Lesson" -%}{%- endif -%}
+{%- set d = load_data(path="data/" ~ page.components.0 ~ "/" ~ page.slug ~ ".json") -%}
+<main class="episode" style="--accent-c: {{ sec.extra.accent }}">
+<aside class="side"><div class="side-inner">
+  <a class="back" href="{{ sec.path }}">← {{ sec.title }}</a>
+  <p class="eyebrow">{{ label }}{% if page.extra.ep is defined %} of {{ sec.pages | length - 1 }}{% endif %}</p>
+  <label class="done"><input type="checkbox" class="done-box" data-key="{{ page.path }}"> Mark as studied</label>
+  <h4>On this page</h4>
+  <ol class="toc">
+    {%- for h in page.toc %}<li><a href="#{{ h.id }}">{{ h.title | split(pat=" @") | first }}</a></li>{% endfor %}
+    {%- if d.chapters %}<li><a href="#chapters">Video chapters</a></li>{% endif %}
+    <li><a href="#resources">Description &amp; resources</a></li>
+    <li><a href="#transcript">Full transcript</a></li>
+  </ol>
+</div></aside>
+
+<article data-yt="{{ page.extra.yt }}">
+  <p class="eyebrow"><a href="{{ sec.path }}">{{ sec.extra.creator }}</a> · {{ label }} · {{ d.duration }} · {{ d.date }} · {{ d.views | num_format }} views</p>
+  <h1>{{ page.title }}</h1>
+  {%- if d.channel and d.channel != sec.extra.channel and d.channel is not containing(sec.extra.creator) %}
+  <p class="note">Video from the <strong>{{ d.channel }}</strong> channel, collected here in the {{ sec.extra.creator }} section.</p>
+  {%- endif %}
+  <div class="video"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/{{ page.extra.yt }}" title="{{ d.full_title }}" allowfullscreen allow="encrypted-media; picture-in-picture"></iframe></div>
+
+  <section class="notes">{{ page.content | safe }}</section>
+
+  {%- if d.chapters %}
+  <section>
+    <h2 id="chapters">Video chapters</h2>
+    <ol class="chapters">
+      {%- for c in d.chapters %}<li><a href="https://www.youtube.com/watch?v={{ page.extra.yt }}&amp;t={{ c.s }}s" target="_blank" rel="noopener"><span class="ts">{{ c.t }}</span>{{ c.title }}</a></li>{% endfor %}
+    </ol>
+  </section>
+  {%- endif %}
+
+  <section>
+    <h2 id="resources">Description &amp; resources</h2>
+    <pre class="desc">{{ d.description }}</pre>
+    <p class="tags">{% for t in d.tags %}<span>{{ t }}</span>{% endfor %}</p>
+  </section>
+
+  <section>
+    <details id="transcript">
+      <summary><h2>Full transcript</h2><span class="muted">Every word, timestamped. Click a time to jump to it on YouTube.</span></summary>
+      <div class="transcript">
+        {%- for l in d.transcript %}<p><a class="ts" href="https://www.youtube.com/watch?v={{ page.extra.yt }}&amp;t={{ l.s }}s" target="_blank" rel="noopener">{{ l.t }}</a> {{ l.text }}</p>{% endfor %}
+      </div>
+    </details>
+  </section>
+
+  <nav class="pager">
+    {%- if page.lower %}<a href="{{ page.lower.path }}">← {{ page.lower.title }}</a>{% else %}<span></span>{% endif %}
+    {%- if page.higher %}<a class="next" href="{{ page.higher.path }}">{{ page.higher.title }} →</a>{% else %}<span></span>{% endif %}
+  </nav>
+</article>
+</main>
+{% endblock content %}

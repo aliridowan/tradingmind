@@ -1,0 +1,8 @@
+# build output
+public/
+# downloaded videos (~1.5 GB) used to cut screenshots
+_work/
+# bundled zola binary
+tools/bin/
+# price data for the Backtest page (~1-2 GB), rebuilt by tools/prices.py
+static/market/

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block title %}{{ section.extra.creator }} · {{ section.title }} · {{ config.title }}{% endblock title %}
+{% block content %}
+{%- set_global total = 0 -%}
+{%- for p in section.pages -%}{%- set dd = load_data(path="data/" ~ p.components.0 ~ "/" ~ p.slug ~ ".json") -%}{%- set_global total = total + dd.seconds -%}{%- endfor -%}
+<main class="home creator" style="--accent-c: {{ section.extra.accent }}">
+<section class="creator-hero">
+  <div class="avatar">{{ section.extra.creator | truncate(length=1, end="") }}</div>
+  <div>
+    <p class="eyebrow">{{ section.extra.kind }} · {{ section.extra.channel }}</p>
+    <h1>{% if section.title != section.extra.creator %}{{ section.title }} <span class="by">by {{ section.extra.creator }}</span>{% else %}{{ section.title }}{% endif %}</h1>
+    <p class="lead">{{ section.extra.about }}</p>
+    <div class="stats">
+      <div><b>{{ section.pages | length }}</b><span>videos</span></div>
+      <div><b>{{ (total / 3600) | round(method="floor") }}h {{ ((total % 3600) / 60) | round(method="floor") }}m</b><span>of video</span></div>
+      <div><b class="progress" data-prefix="{{ section.path }}">0</b><span>studied</span></div>
+    </div>
+    <div class="actions">
+      {%- if section.pages %}<a class="btn" href="{{ section.pages.0.path }}">Start with “{{ section.pages.0.title }}” →</a>{% endif %}
+      <a class="btn ghost" href="{{ section.extra.youtube }}" target="_blank" rel="noopener">YouTube channel ↗</a>
+    </div>
+  </div>
+</section>
+
+{%- if section.extra.phases is defined %}
+  {%- for ph in section.extra.phases %}
+  <section class="phase">
+    <h2>{{ ph.name }}</h2>
+    <p class="muted">{{ ph.blurb }}</p>
+    <div class="grid">
+    {%- for p in section.pages %}{% if p.extra.ep >= ph.from and p.extra.ep <= ph.to %}{{ m::card(p=p, label=section.extra.episode_label ~ " " ~ p.extra.ep) }}{% endif %}{% endfor %}
+    </div>
+  </section>
+  {%- endfor %}
+{%- else %}
+  <section class="phase">
+    <h2>Lessons</h2>
+    <div class="grid">
+    {%- for p in section.pages %}{{ m::card(p=p, label="Lesson " ~ loop.index) }}{% endfor %}
+    </div>
+  </section>
+{%- endif %}
+</main>
+{% endblock content %}

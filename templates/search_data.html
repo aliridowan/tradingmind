@@ -1,0 +1,9 @@
+{%- set_global first = true -%}
+[{%- for c in config.extra.creators -%}
+{%- set sec = get_section(path=c.section ~ "/_index.md") -%}
+{%- for p in sec.pages -%}
+{%- set dd = load_data(path="data/" ~ c.section ~ "/" ~ p.slug ~ ".json") -%}
+{%- if not first %},{% endif %}{%- set_global first = false -%}
+{"creator":{{ c.name | json_encode | safe }},"title":{{ p.title | json_encode | safe }},"url":{{ p.path | json_encode | safe }},"notes":{{ p.content | striptags | json_encode | safe }},"transcript":{{ dd.transcript | json_encode | safe }}}
+{%- endfor -%}
+{%- endfor -%}]

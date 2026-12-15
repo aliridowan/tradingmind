@@ -1,0 +1,16 @@
+{% macro thumb(p) -%}
+{%- if p.extra.thumb -%}/img/{{ p.components.0 }}/{{ p.slug }}/{{ p.extra.thumb | replace(from=":", to="-") }}.jpg{%- endif -%}
+{%- endmacro thumb %}
+
+{% macro card(p, label="") -%}
+{%- set dd = load_data(path="data/" ~ p.components.0 ~ "/" ~ p.slug ~ ".json") -%}
+{%- set src = self::thumb(p=p) -%}
+<a class="card" href="{{ p.path }}" data-key="{{ p.path }}">
+  <div class="card-img">{% if src %}<img loading="lazy" src="{{ src }}" alt="">{% endif %}<span class="dur">{{ dd.duration }}</span></div>
+  <div class="card-body">
+    <span class="num">{{ label }}</span><span class="check" title="Studied">✓</span>
+    <h3>{{ p.title }}</h3>
+    <p class="muted">{{ dd.channel }}</p>
+  </div>
+</a>
+{%- endmacro card %}
