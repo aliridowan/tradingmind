@@ -3,6 +3,7 @@
 (() => {
   "use strict";
   const kc = window.klinecharts;
+  const BASE = (document.querySelector('meta[name="base-url"]')?.content || "/").replace(/\/$/, "");
   const $ = (id) => document.getElementById(id);
   const store = {
     get(k, d) { try { const v = localStorage.getItem("bt." + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -111,7 +112,7 @@
     let p = chunkCache.get(key);
     if (p) { chunkCache.delete(key); chunkCache.set(key, p); return p; } // keep recently used last
     busy(+1);
-    p = fetch(`/market/${key}.bin?v=${INDEX.generated}`) // new build, new URL: no stale cache
+    p = fetch(`${BASE}/market/${key}.bin?v=${INDEX.generated}`) // new build, new URL: no stale cache
       .then((r) => { if (!r.ok) throw new Error(`${key}: ${r.status}`); return r.arrayBuffer(); })
       .then((buf) => decode(buf, SYM[sym].scale))
       .finally(() => busy(-1));
@@ -1153,7 +1154,7 @@
 
   async function init() {
     try {
-      const r = await fetch("/market/index.json", { cache: "no-cache" });
+      const r = await fetch(`${BASE}/market/index.json`, { cache: "no-cache" });
       if (!r.ok) throw new Error(r.status);
       INDEX = await r.json();
     } catch (e) {

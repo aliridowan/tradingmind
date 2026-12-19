@@ -19,7 +19,7 @@
   <p class="lead">Every lesson turned into clear, structured notes, with the exact screenshots from the videos, chapters, resources and the full transcript. Read faster, review anytime, search everything.</p>
   <div class="actions">
     <a class="btn" href="#creators">Browse creators</a>
-    <a class="btn ghost" href="/search/">Search all lessons</a>
+    <a class="btn ghost" href="{{ get_url(path='@/search.md') }}">Search all lessons</a>
   </div>
   <div class="stats big">
     <div><b>{{ videos }}</b><span>video lessons</span></div>
@@ -41,7 +41,7 @@
     {%- set sec = get_section(path=c.section ~ "/_index.md") -%}
     {%- set_global ct = 0 -%}
     {%- for p in sec.pages -%}{%- set dd = load_data(path="data/" ~ c.section ~ "/" ~ p.slug ~ ".json") -%}{%- set_global ct = ct + dd.seconds -%}{%- endfor %}
-    <a class="creator-card" href="{{ sec.path }}" style="--accent-c: {{ c.accent }}">
+    <a class="creator-card" href="{{ sec.permalink }}" style="--accent-c: {{ c.accent }}">
       <div class="mosaic">
         {%- for p in sec.pages | slice(end=3) %}{% set src = m::thumb(p=p) %}{% if src %}<img loading="lazy" src="{{ src }}" alt="">{% endif %}{% endfor %}
       </div>
@@ -61,7 +61,7 @@
 {%- for c in config.extra.creators %}
 {%- set sec = get_section(path=c.section ~ "/_index.md") %}
 <section class="block" style="--accent-c: {{ c.accent }}">
-  <div class="row-head"><h2 class="section-title"><span class="dot"></span>{{ c.name }}{% if sec.title != c.name %} <span class="muted small">· {{ sec.title }}</span>{% endif %}</h2><a href="{{ sec.path }}">See all {{ sec.pages | length }} →</a></div>
+  <div class="row-head"><h2 class="section-title"><span class="dot"></span>{{ c.name }}{% if sec.title != c.name %} <span class="muted small">· {{ sec.title }}</span>{% endif %}</h2><a href="{{ sec.permalink }}">See all {{ sec.pages | length }} →</a></div>
   <div class="grid">
     {%- for p in sec.pages | slice(end=4) %}{% if p.extra.ep is defined %}{{ m::card(p=p, label="Ep " ~ p.extra.ep) }}{% else %}{{ m::card(p=p, label="Lesson " ~ loop.index) }}{% endif %}{% endfor %}
   </div>

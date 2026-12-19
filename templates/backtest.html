@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Backtest · {{ config.title }}{% endblock title %}
 {% block content %}
-<link rel="stylesheet" href="/assets/backtest.css">
+<link rel="stylesheet" href="{{ get_url(path='assets/backtest.css') }}">
 <main class="bt" id="bt">
   <div class="bt-bar">
     <div class="bt-sym">
@@ -92,7 +92,7 @@
     </aside>
   </div>
 </main>
-<script src="/assets/vendor/klinecharts-9.8.12.js"></script>
-<script src="/assets/drawings.js"></script>
-<script src="/assets/backtest.js"></script>
+<script src="{{ get_url(path='assets/vendor/klinecharts-9.8.12.js') }}"></script>
+<script src="{{ get_url(path='assets/drawings.js') }}"></script>
+<script src="{{ get_url(path='assets/backtest.js') }}"></script>
 {% endblock content %}

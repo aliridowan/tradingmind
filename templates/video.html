@@ -6,7 +6,7 @@
 {%- set d = load_data(path="data/" ~ page.components.0 ~ "/" ~ page.slug ~ ".json") -%}
 <main class="episode" style="--accent-c: {{ sec.extra.accent }}">
 <aside class="side"><div class="side-inner">
-  <a class="back" href="{{ sec.path }}">← {{ sec.title }}</a>
+  <a class="back" href="{{ sec.permalink }}">← {{ sec.title }}</a>
   <p class="eyebrow">{{ label }}{% if page.extra.ep is defined %} of {{ sec.pages | length - 1 }}{% endif %}</p>
   <label class="done"><input type="checkbox" class="done-box" data-key="{{ page.path }}"> Mark as studied</label>
   <h4>On this page</h4>
@@ -19,7 +19,7 @@
 </div></aside>
 
 <article data-yt="{{ page.extra.yt }}">
-  <p class="eyebrow"><a href="{{ sec.path }}">{{ sec.extra.creator }}</a> · {{ label }} · {{ d.duration }} · {{ d.date }} · {{ d.views | num_format }} views</p>
+  <p class="eyebrow"><a href="{{ sec.permalink }}">{{ sec.extra.creator }}</a> · {{ label }} · {{ d.duration }} · {{ d.date }} · {{ d.views | num_format }} views</p>
   <h1>{{ page.title }}</h1>
   {%- if d.channel and d.channel != sec.extra.channel and d.channel is not containing(sec.extra.creator) %}
   <p class="note">Video from the <strong>{{ d.channel }}</strong> channel, collected here in the {{ sec.extra.creator }} section.</p>
@@ -53,8 +53,8 @@
   </section>
 
   <nav class="pager">
-    {%- if page.lower %}<a href="{{ page.lower.path }}">← {{ page.lower.title }}</a>{% else %}<span></span>{% endif %}
-    {%- if page.higher %}<a class="next" href="{{ page.higher.path }}">{{ page.higher.title }} →</a>{% else %}<span></span>{% endif %}
+    {%- if page.lower %}<a href="{{ page.lower.permalink }}">← {{ page.lower.title }}</a>{% else %}<span></span>{% endif %}
+    {%- if page.higher %}<a class="next" href="{{ page.higher.permalink }}">{{ page.higher.title }} →</a>{% else %}<span></span>{% endif %}
   </nav>
 </article>
 </main>

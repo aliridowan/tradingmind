@@ -92,7 +92,8 @@
   if (q) {
     const out = document.getElementById("results"), intx = document.getElementById("intx");
     let data = null;
-    fetch("/search-data/").then(r => r.text()).then(t => JSON.parse(t.slice(0, t.lastIndexOf("]") + 1))).then(d => {
+    const base = (document.querySelector('meta[name="base-url"]')?.content || "/").replace(/\/$/, "");
+    fetch(`${base}/search-data/`).then(r => r.text()).then(t => JSON.parse(t.slice(0, t.lastIndexOf("]") + 1))).then(d => {
       data = d;
       const s = new URLSearchParams(location.search).get("q");
       if (s) { q.value = s; run(); }

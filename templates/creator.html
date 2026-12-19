@@ -17,7 +17,7 @@
       <div><b class="progress" data-prefix="{{ section.path }}">0</b><span>studied</span></div>
     </div>
     <div class="actions">
-      {%- if section.pages %}<a class="btn" href="{{ section.pages.0.path }}">Start with “{{ section.pages.0.title }}” →</a>{% endif %}
+      {%- if section.pages %}<a class="btn" href="{{ section.pages.0.permalink }}">Start with “{{ section.pages.0.title }}” →</a>{% endif %}
       <a class="btn ghost" href="{{ section.extra.youtube }}" target="_blank" rel="noopener">YouTube channel ↗</a>
     </div>
   </div>

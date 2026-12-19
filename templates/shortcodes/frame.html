@@ -1,5 +1,5 @@
 {%- set p = t | split(pat=":") -%}
 {%- set a = p.0 | int -%}{%- set b = p.1 | int -%}{%- if p | length == 3 -%}{%- set c = p.2 | int -%}{%- set s = a * 3600 + b * 60 + c -%}{%- else -%}{%- set s = a * 60 + b -%}{%- endif -%}
 {%- set file = t | replace(from=":", to="-") -%}
-{%- set src = "/img/" ~ page.components.0 ~ "/" ~ page.slug ~ "/" ~ file ~ ".jpg" -%}
+{%- set src = get_url(path="img/" ~ page.components.0 ~ "/" ~ page.slug ~ "/" ~ file ~ ".jpg") -%}
 <figure><a class="zoom" href="{{ src }}" data-cap="{{ cap }}"><img loading="lazy" src="{{ src }}" alt="{{ cap }}"></a><figcaption>{{ cap }} <a class="watch" href="https://www.youtube.com/watch?v={{ page.extra.yt }}&amp;t={{ s }}s" target="_blank" rel="noopener">▶ {{ t }}</a></figcaption></figure>

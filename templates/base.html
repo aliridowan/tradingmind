@@ -5,27 +5,28 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{% block title %}{{ config.title }}{% endblock title %}</title>
 <meta name="description" content="{{ config.description }}">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="{{ get_url(path='assets/style.css') }}">
+<meta name="base-url" content="{{ get_url(path='@/_index.md') }}">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=JSON.parse(t)}catch(e){}</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="/"><span class="logo">TN</span><span>Trading Notes</span></a>
+  <a class="brand" href="{{ get_url(path='@/_index.md') }}"><span class="logo">TN</span><span>Trading Notes</span></a>
   <button class="menu-btn" id="menu" aria-label="Menu" aria-expanded="false">☰</button>
   <nav id="nav">
     {%- for c in config.extra.creators %}
-    <a class="creator-link{% if current_path is starting_with('/' ~ c.section ~ '/') %} active{% endif %}" href="/{{ c.section }}/" style="--c: {{ c.accent }}"><span class="dot"></span>{{ c.name }}</a>
+    <a class="creator-link{% if current_path is starting_with('/' ~ c.section ~ '/') %} active{% endif %}" href="{{ get_url(path='@/' ~ c.section ~ '/_index.md') }}" style="--c: {{ c.accent }}"><span class="dot"></span>{{ c.name }}</a>
     {%- endfor %}
     <span class="sep"></span>
-    <a href="/backtest/"{% if current_path == '/backtest/' %} class="active"{% endif %}>Backtest</a>
-    <a href="/glossary/"{% if current_path == '/glossary/' %} class="active"{% endif %}>Glossary</a>
-    <a href="/search/"{% if current_path == '/search/' %} class="active"{% endif %}>Search</a>
+    <a href="{{ get_url(path='@/backtest.md') }}"{% if current_path == '/backtest/' %} class="active"{% endif %}>Backtest</a>
+    <a href="{{ get_url(path='@/glossary.md') }}"{% if current_path == '/glossary/' %} class="active"{% endif %}>Glossary</a>
+    <a href="{{ get_url(path='@/search.md') }}"{% if current_path == '/search/' %} class="active"{% endif %}>Search</a>
     <button id="theme" title="Toggle theme" aria-label="Toggle theme">◐</button>
   </nav>
 </header>
 {% block content %}{% endblock content %}
 <footer>Study notes built from free YouTube lessons by the creators named on each page. All screenshots and teaching belong to the original creators. Built for personal study.</footer>
 <div id="lightbox" hidden><img alt=""><p></p></div>
-<script src="/assets/app.js"></script>
+<script src="{{ get_url(path='assets/app.js') }}"></script>
 </body>
 </html>
