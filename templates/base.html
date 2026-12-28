@@ -18,7 +18,6 @@
     <a class="creator-link{% if current_path is starting_with('/' ~ c.section ~ '/') %} active{% endif %}" href="{{ get_url(path='@/' ~ c.section ~ '/_index.md') }}" style="--c: {{ c.accent }}"><span class="dot"></span>{{ c.name }}</a>
     {%- endfor %}
     <span class="sep"></span>
-    <a href="{{ get_url(path='@/backtest.md') }}"{% if current_path == '/backtest/' %} class="active"{% endif %}>Backtest</a>
     <a href="{{ get_url(path='@/glossary.md') }}"{% if current_path == '/glossary/' %} class="active"{% endif %}>Glossary</a>
     <a href="{{ get_url(path='@/search.md') }}"{% if current_path == '/search/' %} class="active"{% endif %}>Search</a>
     <button id="theme" title="Toggle theme" aria-label="Toggle theme">◐</button>

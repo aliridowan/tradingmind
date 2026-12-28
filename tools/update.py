@@ -10,6 +10,8 @@ in its front matter:
    the page (and its `thumb`), cut from _work/vids/<id>.mp4. Existing images
    are kept.
 
+It first strips source/info/ down to the fields used here (see INFO_KEYS).
+
 Run via ./setup.sh. Safe to run any number of times.
 """
 import glob
@@ -22,6 +24,10 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT = os.path.join(ROOT, "content")
 VIDS = os.path.join(ROOT, "_work", "vids")
+# The only yt-dlp metadata kept in source/info/. The rest is unused, and its
+# stream and caption links contain the IP address of whoever downloaded it.
+INFO_KEYS = ("id", "title", "channel", "channel_url", "webpage_url", "upload_date", "duration",
+             "duration_string", "view_count", "like_count", "tags", "description", "chapters")
 
 
 def secs(t):
@@ -115,7 +121,20 @@ def cut_frames(creator, slug, text, i):
     return made, problems
 
 
+def clean_info():
+    """Strip every source/info/*.json down to INFO_KEYS."""
+    for path in glob.glob(os.path.join(ROOT, "source", "info", "*.json")):
+        with open(path) as f:
+            info = json.load(f)
+        if set(info) <= set(INFO_KEYS):
+            continue
+        with open(path + ".part", "w") as f:
+            json.dump({k: info[k] for k in INFO_KEYS if k in info}, f, ensure_ascii=False, indent=1)
+        os.replace(path + ".part", path)
+
+
 def main():
+    clean_info()
     pages, made, problems = 0, 0, []
     for md in sorted(glob.glob(os.path.join(CONTENT, "*", "*.md"))):
         if os.path.basename(md).startswith("_"):

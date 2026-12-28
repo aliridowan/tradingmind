@@ -4,5 +4,5 @@ public/
 _work/
 # bundled zola binary
 tools/bin/
-# price data for the Backtest page (~1-2 GB), rebuilt by tools/prices.py
-static/market/
+# python cache
+__pycache__/
